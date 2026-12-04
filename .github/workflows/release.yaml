@@ -27,6 +27,9 @@ jobs:
             os: ubuntu-latest
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
+          # Android ARMv7 (armeabi-v7a)
+          - target: armv7-linux-androideabi
+            os: ubuntu-latest
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             windows_dll_dir: amd64
@@ -62,20 +65,12 @@ jobs:
       - uses: taiki-e/upload-rust-binary-action@v1
         with:
           # (required) Comma-separated list of binary names (non-extension portion of filename) to build and upload.
-          # Note that glob pattern is not supported yet.
           bin: netmuxd
           # (optional) Target triple, default is host triple.
-          # This is optional but it is recommended that this always be set to
-          # clarify which target you are building for if macOS is included in
-          # the matrix because GitHub Actions changed the default architecture
-          # of macos-latest since macos-14.
           target: ${{ matrix.target }}
           # (optional) Bundle the libusbK runtime DLLs into the
           # release zip on Windows. They're loaded dynamically by
-          # netmuxd.exe and need to be next to it. build.rs downloads
-          # them into vendor/ during the build, and the action flattens
-          # included files to their basename, so they land beside the
-          # binary in the archive. Empty for non-Windows targets.
+          # netmuxd.exe and need to be next to it.
           include: ${{ matrix.windows_dll_dir && format('vendor/libusbK/dll/{0}/libusbK.dll,vendor/libusbK/dll/{0}/libusb0.dll', matrix.windows_dll_dir) || '' }}
           # (optional) On which platform to distribute the `.tar.gz` file.
           # [default value: unix]
