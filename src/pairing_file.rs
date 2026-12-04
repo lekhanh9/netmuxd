@@ -25,6 +25,7 @@ impl PairingFileFinder {
                 match std::env::consts::OS {
                     "macos" => "/var/db/lockdown",
                     "linux" => "/var/lib/lockdown",
+                    "Android" => "/data/data/com.termux/files/usr/var/lib/lockdown",
                     "windows" => "C:/ProgramData/Apple/Lockdown",
                     _ => panic!("Unsupported OS, specify a path"),
                 }
