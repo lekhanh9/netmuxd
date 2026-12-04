@@ -7,6 +7,8 @@ on:
   push:
     tags:
       - v[0-9]+.*
+  # Cho phép bấm nút "Run workflow" thủ công trong tab Actions.
+  workflow_dispatch:
 
 jobs:
   create-release:
@@ -64,21 +66,9 @@ jobs:
           key: vendor-${{ matrix.target }}-${{ hashFiles('vendor-manifest.toml') }}
       - uses: taiki-e/upload-rust-binary-action@v1
         with:
-          # (required) Comma-separated list of binary names (non-extension portion of filename) to build and upload.
           bin: netmuxd
-          # (optional) Target triple, default is host triple.
           target: ${{ matrix.target }}
-          # (optional) Bundle the libusbK runtime DLLs into the
-          # release zip on Windows. They're loaded dynamically by
-          # netmuxd.exe and need to be next to it.
           include: ${{ matrix.windows_dll_dir && format('vendor/libusbK/dll/{0}/libusbK.dll,vendor/libusbK/dll/{0}/libusb0.dll', matrix.windows_dll_dir) || '' }}
-          # (optional) On which platform to distribute the `.tar.gz` file.
-          # [default value: unix]
-          # [possible values: all, unix, windows, none]
           tar: unix
-          # (optional) On which platform to distribute the `.zip` file.
-          # [default value: windows]
-          # [possible values: all, unix, windows, none]
           zip: windows
-          # (required) GitHub token for uploading assets to GitHub Releases.
           token: ${{ secrets.GITHUB_TOKEN }}
